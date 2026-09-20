@@ -180,7 +180,9 @@ status_element.appendChild(show_status)
 status_element.appendChild(type_status)
 
 //Removes video preview on hover cause i don't like them
-document.querySelector('#video-preview').remove()
+waitForElement('#video-preview').then(() => {
+    document.querySelector('#video-preview').remove()
+})
 
 start()
 
