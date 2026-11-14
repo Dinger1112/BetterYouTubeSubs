@@ -200,7 +200,7 @@ async function start() {
     }
 }
 
-function waitForElement(selector, timeout = 5000) {
+function waitForElement(selector, timeout = 10000) {
   return new Promise((resolve, reject) => {
     const intervalTime = 200;
     let elapsedTime = 0;
@@ -338,7 +338,7 @@ function applyFilters() {
             catch(err) {progress = 0} //Sets to 0 if the progress bar doesn't exist on a video
             vid_meta_data = vid.querySelector('yt-content-metadata-view-model').textContent
             let is_live = vid_meta_data.includes('Streamed') || vid_meta_data.includes('Scheduled') || 
-                            vid.querySelector('.ytBadgeShapeThumbnailLive')?.innerText == 'LIVE'
+                            vid.querySelector('.ytBadgeShapeThumbnailLive')?.textContent == 'LIVE'
             if (((type == Type.VID && !is_live) || (type == Type.LIVE && is_live) || type == Type.ALL) && 
                 ((show == Show.UNWATCHED && progress < 15) || (show == Show.CONTINUE && progress >= 15 && progress <= 80) || 
                     (show == Show.FINISH && progress > 80) || show == Show.ALL
@@ -351,7 +351,7 @@ function applyFilters() {
     }
     let shorts_section
     for (let section of subs_dom.getElementsByTagName('ytd-rich-section-renderer')) {
-        if (section.innerText.trim().startsWith('Shorts')) {
+        if (section.textContent.trim().startsWith('Shorts')) {
             shorts_section = section
             break
         }
@@ -399,8 +399,8 @@ function applyChannelFilters() {
     let to_remove = [] //To not mess up JS going through the list of vids, removal is done after all the vids are found
     for (let v of vids) {
         if (!v.hasAttribute('is-slim-media')) {
-            let channel = v.querySelector('yt-content-metadata-view-model span').innerText.toLowerCase()
-            let title = v.querySelector('yt-lockup-metadata-view-model a').innerText.toLowerCase()
+            let channel = v.querySelector('yt-content-metadata-view-model span').textContent.toLowerCase()
+            let title = v.querySelector('yt-lockup-metadata-view-model a').textContent.toLowerCase()
             if (!(passesWhiteList(channel, title) && passesBlackList(channel, title)))
                 to_remove.push(v)
         }
