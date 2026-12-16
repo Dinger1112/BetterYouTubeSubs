@@ -332,7 +332,7 @@ function remove_most_relevant() {
 function applyFilters() {
     let vids = subs_dom.getElementsByTagName('ytd-rich-item-renderer')
     for (let vid of vids) {
-        if (!vid.hasAttribute('is-slim-media')) {
+        if (isNotShort(vid)) {
             let progress = vid.querySelector('.ytThumbnailOverlayProgressBarHostWatchedProgressBarSegment')
             try {progress = progress.style.width.slice(0, -1)}
             catch(err) {progress = 0} //Sets to 0 if the progress bar doesn't exist on a video
@@ -398,7 +398,7 @@ function applyChannelFilters() {
     let vids = subs_dom.getElementsByTagName('ytd-rich-item-renderer')
     let to_remove = [] //To not mess up JS going through the list of vids, removal is done after all the vids are found
     for (let v of vids) {
-        if (!v.hasAttribute('is-slim-media')) {
+        if (isNotShort(v)) {
             let channel = v.querySelector('yt-content-metadata-view-model span').textContent.toLowerCase()
             let title = v.querySelector('yt-lockup-metadata-view-model a').textContent.toLowerCase()
             if (!(passesWhiteList(channel, title) && passesBlackList(channel, title)))
@@ -407,4 +407,8 @@ function applyChannelFilters() {
     }
     for (let v of to_remove)
         v.remove()
+}
+
+function isNotShort(vid) {
+    return vid.lastChild.nodeName != "YTM-SHORTS-LOCKUP-VIEW-MODEL-V2"
 }
